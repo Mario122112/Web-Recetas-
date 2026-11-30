@@ -222,4 +222,52 @@ export const RECIPE_EDITORIAL: Record<string, RecipeEditorial> = {
     variations: 'Almendras, nueces o piñones pueden usarse según la despensa. Añade más albahaca para un sabor verde o un poco de limón para reducir la sensación salada. Si los tomates están secos sin aceite, hidrátalos primero en agua caliente y escúrrelos.',
     serving: 'Guarda el pesto sobrante refrigerado en un recipiente bien cerrado.',
   },
+  'espaguetis-aglio-e-olio': {
+    introduction: 'Aglio e olio significa ajo y aceite: una combinación sencilla que depende de tratar bien ambos ingredientes. La guindilla aporta calor y el perejil frescor. El agua de cocción ayuda a ligar el aceite y cubrir los espaguetis sin añadir nata.',
+    technique: 'Cocina el ajo a fuego bajo y vigílalo: debe quedar apenas dorado, no oscuro. Añade el agua de cocción con cuidado, fuera del fuego intenso, y mueve la pasta para integrar el aceite y el almidón.',
+    variations: 'Ajusta la guindilla al gusto o elimínala si no quieres picante. Puedes usar linguine en lugar de espaguetis y terminar con ralladura de limón o pan rallado tostado, aunque estas adiciones cambian la versión básica.',
+    serving: 'Sirve inmediatamente, con perejil recién picado y pimienta al gusto.',
+  },
+  'pasta-con-sardinas-y-limon': {
+    introduction: 'Las sardinas en conserva convierten un plato de pasta en una comida de despensa con sabor marinero. El limón aporta frescor y el perejil termina la salsa. Si el pescado es salado, conviene probar antes de añadir más sal.',
+    technique: 'Escurre las sardinas y añádelas cuando el ajo ya esté fragante. Caliéntalas suavemente para que mantengan algo de textura y mezcla con agua de cocción; incorpora el limón fuera del fuego para conservar su aroma.',
+    variations: 'Puedes usar sardinas en aceite de oliva o al natural, ajustando el aceite de la sartén. Si te gustan los sabores intensos, añade alcaparras escurridas; si prefieres menos acidez, comienza con poca cantidad de limón.',
+    serving: 'Sirve caliente con perejil y, si te apetece, una rodaja de limón.',
+  },
+  'lasana-de-atun-y-tomate': {
+    introduction: 'El atún en conserva permite preparar una lasaña con una salsa sencilla de tomate y cebolla. La bechamel aporta humedad a las capas y el queso termina el plato. El reposo tras el horno ayuda a cortar porciones más limpias.',
+    technique: 'Reduce el tomate antes de añadir el atún para evitar un relleno acuoso. Comprueba las instrucciones de las láminas y cúbrelas bien con salsa; si la superficie se dora demasiado pronto, usa papel de aluminio.',
+    variations: 'Puedes incorporar pimiento asado escurrido o espinacas salteadas al relleno. El atún al natural o en aceite funciona si se escurre bien; el queso de la cubierta puede adaptarse a tus preferencias y a lo que tengas en casa.',
+    serving: 'Deja reposar diez minutos y acompaña cada porción con una ensalada.',
+  },
+  'macarrones-con-sobrasada-y-miel': {
+    introduction: 'La sobrasada aporta un sabor intenso y una textura que se integra fácilmente en la salsa. Una pequeña cantidad de miel equilibra su carácter y la nata suaviza el conjunto. Es mejor empezar con poca miel y corregir después.',
+    technique: 'Desmenuza la sobrasada y caliéntala suavemente, sin freírla hasta que se seque. Incorpora la nata con fuego bajo y añade agua de pasta si la salsa se espesa al mezclarse con los macarrones.',
+    variations: 'Ajusta la cantidad de miel según la intensidad de la sobrasada y tu gusto. Una alternativa vegetal para cocinar puede sustituir la nata, aunque cambiará el resultado. Puedes terminar con nueces picadas si no hay alergias.',
+    serving: 'Sirve recién mezclada y ofrece pimienta negra aparte.',
+  },
+  'pasta-con-alcachofas-y-jamon': {
+    introduction: 'Las alcachofas en conserva facilitan una receta rápida sin renunciar a una textura tierna. El jamón aporta sal y profundidad, mientras el ajo y el perejil completan el plato. Escurrir bien la conserva ayuda a dorar la verdura.',
+    technique: 'Seca las alcachofas antes de saltearlas y distribúyelas en la sartén sin amontonarlas. Añade el ajo después para que no se queme y calienta el jamón solo brevemente antes de mezclar con la pasta.',
+    variations: 'Puedes usar corazones congelados preparados según su envase o alcachofas frescas limpias y cocidas hasta estar tiernas. Para una versión sin carne, omite el jamón y añade alubias o garbanzos cocidos.',
+    serving: 'Termina con perejil fresco y, si te apetece, unas gotas de limón.',
+  },
+  'pasta-e-ceci': {
+    introduction: 'Pasta e ceci es una preparación italiana que combina pasta pequeña y garbanzos en una base caldosa. Hay versiones más espesas y otras parecidas a una sopa. Los garbanzos ya cocidos permiten preparar esta versión de forma sencilla.',
+    technique: 'Aplasta una parte de los garbanzos para dar cuerpo al caldo sin añadir nata. Cuece la pasta dentro de la olla, removiendo y añadiendo líquido caliente si espesa demasiado; seguirá absorbiendo caldo al reposar.',
+    variations: 'Prueba con ditalini o con otra pasta corta pequeña y ajusta la cocción al paquete. Puedes sustituir el romero por laurel o añadir zanahoria picada al sofrito, siempre comprobando que el caldo sea vegetal.',
+    serving: 'Sirve en cuencos calientes con un hilo de aceite de oliva.',
+  },
+  'canelones-de-pollo-y-verduras': {
+    introduction: 'Estos canelones aprovechan un relleno de pollo y verduras bajo una capa de bechamel y queso. Cortar los ingredientes pequeños facilita el montaje y una salsa fluida ayuda a que la pasta se hidrate durante el horneado.',
+    technique: 'Cocina el pollo por completo antes de rellenar y comprueba su temperatura interior. Prepara las placas según el fabricante, evita llenarlas demasiado y cubre cada canelón con suficiente bechamel para que no se seque.',
+    variations: 'Puedes cambiar el calabacín por espinacas cocinadas y bien escurridas o añadir champiñones salteados. Si aprovechas pollo ya cocinado, consérvalo refrigerado y recalienta completamente el relleno antes de servir los canelones.',
+    serving: 'Deja reposar unos minutos antes de repartir y acompaña con hojas verdes.',
+  },
+  'ensalada-de-pasta-garbanzos-y-verduras': {
+    introduction: 'Esta ensalada combina pasta corta y garbanzos con tomate y pepino para una comida fría fácil de transportar. El limón aporta frescor y el perejil da aroma. El enfriado rápido de la pasta ayuda a conservar su textura.',
+    technique: 'Cuece la pasta al dente y enfríala brevemente bajo agua fría. Escúrrela bien antes de añadir los garbanzos y el aliño, para que el exceso de agua no diluya el sabor.',
+    variations: 'Puedes sustituir el pepino por pimiento o añadir aceitunas sin hueso y cebolla tierna. Cambia el perejil por albahaca si lo prefieres y reserva parte del aliño para corregir la ensalada antes de servir.',
+    serving: 'Sírvela fría y mantenla refrigerada durante el transporte.',
+  },
 };

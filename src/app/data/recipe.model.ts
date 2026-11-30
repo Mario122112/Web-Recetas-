@@ -16,6 +16,7 @@ export interface Recipe {
   servings: number;
   image: string;
   imageAlt: string;
+  imageIllustrative?: boolean;
   ingredients: string[];
   steps: string[];
   datePublished?: string;

@@ -1,10 +1,10 @@
 import { RECIPE_EDITORIAL } from './recipe-editorial';
 import { RECIPE_GUIDES } from './recipe-guides';
-import { RECIPES, recipeImageSrcSet } from './recipes';
+import { RECIPES, recipeImageCreator, recipeImageSrcSet } from './recipes';
 
 describe('recipe collection', () => {
-  it('contains all 36 complete recipes with unique slugs, titles, descriptions, and photos', () => {
-    expect(RECIPES).toHaveLength(36);
+  it('contains all 44 complete recipes with unique slugs, titles, descriptions, and photos', () => {
+    expect(RECIPES).toHaveLength(44);
     expect(new Set(RECIPES.map(({ slug }) => slug)).size).toBe(RECIPES.length);
     expect(new Set(RECIPES.map(({ title }) => title)).size).toBe(RECIPES.length);
     expect(new Set(RECIPES.map(({ description }) => description)).size).toBe(RECIPES.length);
@@ -22,15 +22,24 @@ describe('recipe collection', () => {
     )).toBe(true);
   });
 
-  it('sets initial publication dates and culinary origin for all recipes', () => {
-    expect(RECIPES.every(({ datePublished, dateModified, cuisine }) =>
-      datePublished === '2026-11-10'
-      && dateModified === '2026-11-10'
-      && Boolean(cuisine),
-    )).toBe(true);
+  it('preserves existing dates and assigns publication dates and origin to the new recipes', () => {
+    const newSlugs = [
+      'espaguetis-aglio-e-olio', 'pasta-con-sardinas-y-limon', 'lasana-de-atun-y-tomate',
+      'macarrones-con-sobrasada-y-miel', 'pasta-con-alcachofas-y-jamon', 'pasta-e-ceci',
+      'canelones-de-pollo-y-verduras', 'ensalada-de-pasta-garbanzos-y-verduras',
+    ];
+    expect(RECIPES.filter(({ slug }) => newSlugs.includes(slug))).toHaveLength(newSlugs.length);
+    expect(RECIPES.every(({ slug, datePublished, dateModified, cuisine }) => {
+      const expectedDate = newSlugs.includes(slug) ? '2026-11-30' : '2026-11-10';
+      return datePublished === expectedDate && dateModified === expectedDate && Boolean(cuisine);
+    })).toBe(true);
     expect(RECIPES.find(({ slug }) => slug === 'macarrones-con-chorizo')?.cuisine).toBe('Española');
-    expect(RECIPES.filter(({ slug }) => slug !== 'macarrones-con-chorizo')
+    expect(RECIPES.filter(({ slug }) => slug !== 'macarrones-con-chorizo' && !newSlugs.includes(slug))
       .every(({ cuisine }) => cuisine === 'Italiana')).toBe(true);
+    for (const recipe of RECIPES.filter(({ slug }) => newSlugs.includes(slug))) {
+      expect(recipe.imageIllustrative).toBe(true);
+      expect(recipeImageCreator(recipe.image).url).toMatch(/^https:\/\/www\.pexels\.com\/@/);
+    }
   });
 
   it('provides original, recipe-specific editorial guidance for every recipe', () => {
@@ -45,7 +54,7 @@ describe('recipe collection', () => {
     })).toBe(true);
   });
 
-  it('provides complete, recipe-specific practical guidance for all 36 recipes', () => {
+  it('provides complete, recipe-specific practical guidance for all recipes', () => {
     expect(Object.keys(RECIPE_GUIDES).sort()).toEqual(RECIPES.map(({ slug }) => slug).sort());
     expect(RECIPES.every(({ slug }) => {
       const guide = RECIPE_GUIDES[slug];

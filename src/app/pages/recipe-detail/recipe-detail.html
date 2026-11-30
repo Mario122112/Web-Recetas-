@@ -29,7 +29,7 @@
           decoding="async"
         />
         <figcaption>
-          Fotografía de
+          {{ item.imageIllustrative ? 'Fotografía ilustrativa de' : 'Fotografía de' }}
           <a [href]="recipeImageCreator(item.image).url" target="_blank" rel="noopener noreferrer">{{ recipeImageCreator(item.image).name }}</a>
           en <a [href]="photoSource(item.image)" target="_blank" rel="noopener noreferrer">Pexels</a>, utilizada bajo su licencia.
         </figcaption>
