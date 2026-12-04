@@ -8,6 +8,8 @@ import { Recipe } from '../../data/recipe.model';
 import { scaleIngredient } from '../../data/ingredient-quantities';
 import { RECIPE_EDITORIAL } from '../../data/recipe-editorial';
 import { RECIPE_GUIDES } from '../../data/recipe-guides';
+import { RECIPE_NUTRITION } from '../../data/recipe-nutrition';
+import { getNutritionEstimate } from '../../data/recipe-nutrition-estimates';
 import { RECIPES, recipeImageCreator, recipeImageSrcSet } from '../../data/recipes';
 import { SITE_ORIGIN, setCanonicalUrl } from '../../data/site-metadata';
 
@@ -57,6 +59,14 @@ export class RecipeDetailPage implements OnInit, OnDestroy {
   protected readonly editorial = computed(() => {
     const current = this.recipe();
     return current ? RECIPE_EDITORIAL[current.slug] : null;
+  });
+  protected readonly nutrition = computed(() => {
+    const current = this.recipe();
+    return current ? RECIPE_NUTRITION[current.slug] : null;
+  });
+  protected readonly nutritionEstimate = computed(() => {
+    const current = this.recipe();
+    return current ? getNutritionEstimate(current.slug, current.servings) : null;
   });
   protected readonly relatedRecipes = computed(() => {
     const current = this.recipe();

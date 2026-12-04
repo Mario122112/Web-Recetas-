@@ -50,6 +50,7 @@
         <a [href]="'/receta/' + item.slug + '#preparacion'" (click)="navigateToSection($event, 'preparacion')">Preparación</a>
         <a [href]="'/receta/' + item.slug + '#consejos'" (click)="navigateToSection($event, 'consejos')">Trucos y soluciones</a>
         <a [href]="'/receta/' + item.slug + '#variaciones'" (click)="navigateToSection($event, 'variaciones')">Variaciones</a>
+        <a [href]="'/receta/' + item.slug + '#nutricion'" (click)="navigateToSection($event, 'nutricion')">Nutrición</a>
         <a [href]="'/receta/' + item.slug + '#preguntas'" (click)="navigateToSection($event, 'preguntas')">Dudas frecuentes</a>
       </nav>
       <section class="ingredient-context" aria-labelledby="ingredient-context-title">
@@ -155,6 +156,37 @@
           <h2>Cómo servirla</h2>
           <p>{{ notes.serving }}</p>
         </article>
+      </section>
+    }
+
+    @if (nutrition(); as nutritionNotes) {
+      <section class="faq-section" id="nutricion" aria-labelledby="nutrition-title">
+        <span class="eyebrow"><span class="eyebrow-line"></span> Conoce tu plato</span>
+        <h2 id="nutrition-title">Qué aporta esta receta</h2>
+        <p>{{ nutritionNotes }}</p>
+        @if (nutritionEstimate(); as estimate) {
+          <div class="guidance-card">
+            <h3>Estimación por ración</h3>
+            <ul>
+              <li>Energía: aproximadamente {{ estimate.kcal }} kcal</li>
+              <li>Proteínas: aproximadamente {{ estimate.protein }} g</li>
+              <li>Hidratos de carbono totales: aproximadamente {{ estimate.carbs }} g</li>
+              <li>Grasas: aproximadamente {{ estimate.fat }} g</li>
+            </ul>
+            <p>Calculado para {{ item.servings }} raciones originales; si se escalan todos los ingredientes por igual, el valor por ración no cambia. Los hidratos totales incluyen fibra.</p>
+            <details>
+              <summary>Ver ingredientes y referencias del cálculo</summary>
+              <p>Pesos para toda la receta, no por ración. Los pesos sin especificar, la parte comestible y algunas conversiones de volumen son supuestos aproximados; los alimentos de referencia pueden diferir de los ingredientes o marcas utilizados.</p>
+              <ul>
+                @for (ingredient of estimate.ingredients; track $index) {
+                  <li>{{ ingredient.grams }} g de {{ ingredient.label }} (FDC {{ ingredient.fdcId }})</li>
+                }
+              </ul>
+              <p>Fuente: <a href="https://fdc.nal.usda.gov/download-datasets/" target="_blank" rel="noopener noreferrer">USDA FoodData Central, SR Legacy (2018)</a>. Se suman los nutrientes de los pesos indicados y se dividen entre las raciones originales. La pasta se calcula en seco. No se incluyen sal, especias, caldo, vino opcional ni otros ingredientes que no figuren en el desglose. No se ajustan las pérdidas por cocción ni la evaporación del alcohol.</p>
+            </details>
+            <p><small>Son estimaciones orientativas, no valores analizados ni asesoramiento dietético. Pueden variar considerablemente según las cantidades reales, los productos, las sustituciones y la preparación.</small></p>
+          </div>
+        }
       </section>
     }
 

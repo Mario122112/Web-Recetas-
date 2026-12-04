@@ -1,10 +1,12 @@
 import { RECIPE_EDITORIAL } from './recipe-editorial';
 import { RECIPE_GUIDES } from './recipe-guides';
+import { RECIPE_NUTRITION } from './recipe-nutrition';
+import { getNutritionEstimate } from './recipe-nutrition-estimates';
 import { RECIPES, recipeImageCreator, recipeImageSrcSet } from './recipes';
 
 describe('recipe collection', () => {
-  it('contains all 44 complete recipes with unique slugs, titles, descriptions, and photos', () => {
-    expect(RECIPES).toHaveLength(44);
+  it('contains all 47 complete recipes with unique slugs, titles, descriptions, and photos', () => {
+    expect(RECIPES).toHaveLength(47);
     expect(new Set(RECIPES.map(({ slug }) => slug)).size).toBe(RECIPES.length);
     expect(new Set(RECIPES.map(({ title }) => title)).size).toBe(RECIPES.length);
     expect(new Set(RECIPES.map(({ description }) => description)).size).toBe(RECIPES.length);
@@ -29,17 +31,45 @@ describe('recipe collection', () => {
       'canelones-de-pollo-y-verduras', 'ensalada-de-pasta-garbanzos-y-verduras',
     ];
     expect(RECIPES.filter(({ slug }) => newSlugs.includes(slug))).toHaveLength(newSlugs.length);
+    const latestSlugs = [
+      'pasta-con-guisantes-y-limon', 'pasta-con-pimientos-asados-y-almendras', 'pasta-con-caballa-y-tomate',
+    ];
+    expect(RECIPES.filter(({ slug }) => latestSlugs.includes(slug))).toHaveLength(latestSlugs.length);
     expect(RECIPES.every(({ slug, datePublished, dateModified, cuisine }) => {
-      const expectedDate = newSlugs.includes(slug) ? '2026-11-30' : '2026-11-10';
-      return datePublished === expectedDate && dateModified === expectedDate && Boolean(cuisine);
+      const expectedDate = latestSlugs.includes(slug) ? '2026-12-04' : newSlugs.includes(slug) ? '2026-11-30' : '2026-11-10';
+      return datePublished === expectedDate && dateModified === '2026-12-04' && Boolean(cuisine);
     })).toBe(true);
     expect(RECIPES.find(({ slug }) => slug === 'macarrones-con-chorizo')?.cuisine).toBe('Española');
-    expect(RECIPES.filter(({ slug }) => slug !== 'macarrones-con-chorizo' && !newSlugs.includes(slug))
+    expect(RECIPES.filter(({ slug }) => slug !== 'macarrones-con-chorizo' && !newSlugs.includes(slug) && !latestSlugs.includes(slug))
       .every(({ cuisine }) => cuisine === 'Italiana')).toBe(true);
-    for (const recipe of RECIPES.filter(({ slug }) => newSlugs.includes(slug))) {
+    for (const recipe of RECIPES.filter(({ slug }) => newSlugs.includes(slug) || latestSlugs.includes(slug))) {
       expect(recipe.imageIllustrative).toBe(true);
       expect(recipeImageCreator(recipe.image).url).toMatch(/^https:\/\/www\.pexels\.com\/@/);
     }
+  });
+
+  it('provides specific nutrition notes for every recipe', () => {
+    expect(Object.keys(RECIPE_NUTRITION).sort()).toEqual(RECIPES.map(({ slug }) => slug).sort());
+    expect(RECIPES.every(({ slug }) => RECIPE_NUTRITION[slug].trim().length > 0)).toBe(true);
+    expect(new Set(Object.values(RECIPE_NUTRITION)).size).toBe(RECIPES.length);
+  });
+
+  it('calculates nutrition from documented ingredients for every recipe', () => {
+    for (const recipe of RECIPES) {
+      const estimate = getNutritionEstimate(recipe.slug, recipe.servings);
+      expect(estimate.kcal).toBeGreaterThan(0);
+      expect(estimate.protein).toBeGreaterThan(0);
+      expect(estimate.carbs).toBeGreaterThan(0);
+      expect(estimate.fat).toBeGreaterThan(0);
+      expect(estimate.ingredients.length).toBeGreaterThan(1);
+      expect(estimate.ingredients.every(({ grams, fdcId }) => grams > 0 && fdcId > 0)).toBe(true);
+    }
+    const carbonara = getNutritionEstimate('espaguetis-a-la-carbonara', 2);
+    expect(carbonara.kcal).toBe(760);
+    expect(carbonara.protein).toBe(36);
+    expect(getNutritionEstimate('espaguetis-a-la-carbonara', 4).kcal).toBe(380);
+    expect(() => getNutritionEstimate('no-existe', 2)).toThrow();
+    expect(() => getNutritionEstimate('espaguetis-a-la-carbonara', 0)).toThrow();
   });
 
   it('provides original, recipe-specific editorial guidance for every recipe', () => {

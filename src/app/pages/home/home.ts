@@ -29,7 +29,9 @@ export class HomePage {
     const category = this.selectedCategory();
     const query = this.searchTerm().trim().toLocaleLowerCase('es');
     return RECIPES.filter((recipe) => {
-      const matchesCategory = category === 'Todas' || recipe.category === category;
+      const matchesCategory = category === 'Todas'
+        || recipe.category === category
+        || recipe.additionalCategories?.includes(category);
       const matchesQuery = !query || `${recipe.title} ${recipe.description} ${recipe.ingredients.join(' ')}`
         .toLocaleLowerCase('es')
         .includes(query);

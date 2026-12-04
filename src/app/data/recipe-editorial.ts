@@ -270,4 +270,22 @@ export const RECIPE_EDITORIAL: Record<string, RecipeEditorial> = {
     variations: 'Puedes sustituir el pepino por pimiento o añadir aceitunas sin hueso y cebolla tierna. Cambia el perejil por albahaca si lo prefieres y reserva parte del aliño para corregir la ensalada antes de servir.',
     serving: 'Sírvela fría y mantenla refrigerada durante el transporte.',
   },
+  'pasta-con-guisantes-y-limon': {
+    introduction: 'Los guisantes aportan dulzor y color a una pasta sencilla de diario. La cebolla cocinada lentamente suaviza el conjunto, mientras la ralladura de limón añade aroma y el parmesano ayuda a ligar la salsa sin necesidad de nata.',
+    technique: 'Añade los guisantes al agua durante los últimos minutos de cocción, respetando las indicaciones del envase. Reserva agua antes de escurrir y mezcla el queso con el fuego apagado para obtener una salsa ligera.',
+    variations: 'Puedes usar guisantes frescos si están en temporada, ajustando su cocción hasta que estén tiernos. Cambia el parmesano por un queso apto para vegetarianos si lo necesitas y añade menta fresca para otro matiz.',
+    serving: 'Sirve recién mezclada con pimienta y un poco más de ralladura de limón.',
+  },
+  'pasta-con-pimientos-asados-y-almendras': {
+    introduction: 'Los pimientos asados de conserva permiten preparar una salsa de color intenso sin encender el horno. Las almendras dan textura y el ajo aporta carácter; si prefieres un sabor más suave, puedes cocinarlo brevemente antes de triturar.',
+    technique: 'Escurre bien los pimientos y tuesta las almendras con atención para que no se quemen. Tritura hasta alcanzar la textura que prefieras y utiliza agua de cocción para repartir la salsa por los espaguetis.',
+    variations: 'También puedes asar pimientos frescos, pelarlos y retirar sus semillas antes de triturar. Si no puedes tomar frutos secos, omite las almendras y ajusta la textura con agua; el resultado será diferente.',
+    serving: 'Termina con perejil, pimiento reservado y las almendras picadas.',
+  },
+  'pasta-con-caballa-y-tomate': {
+    introduction: 'La caballa en conserva es un recurso práctico para dar sabor marinero a una salsa de tomate. La cebolla y el ajo forman una base sencilla, y el pescado se incorpora al final para que conserve algo de textura.',
+    technique: 'Deja que el tomate reduzca antes de añadir la caballa escurrida. Caliéntala suavemente y remueve con cuidado; el agua de cocción ayuda a ligar la pasta sin tener que añadir más aceite.',
+    variations: 'Puedes utilizar caballa al natural o en aceite, ajustando el aceite de la sartén. Si te gustan los sabores más intensos, añade unas alcaparras escurridas y prueba la salsa antes de incorporar sal.',
+    serving: 'Sirve caliente con perejil fresco y pimienta recién molida.',
+  },
 };

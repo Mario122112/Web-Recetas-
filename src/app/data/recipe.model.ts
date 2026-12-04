@@ -11,6 +11,7 @@ export interface Recipe {
   title: string;
   description: string;
   category: RecipeCategory;
+  additionalCategories?: RecipeCategory[];
   time: number;
   difficulty: 'Fácil' | 'Media' | 'Avanzada';
   servings: number;

@@ -48,6 +48,9 @@ const PEXELS_PHOTO_CREATORS: Record<string, { name: string; url: string }> = {
   '33597401': { name: 'Brad Hines', url: 'https://www.pexels.com/@culturesnap/' },
   '36701467': { name: 'Anil Sharma', url: 'https://www.pexels.com/@shootsaga/' },
   '6541815': { name: 'Alesia Kozik', url: 'https://www.pexels.com/@alesiakozik/' },
+  '18712234': { name: 'Shyne Bellz', url: 'https://www.pexels.com/@shyne-bellz-547929241/' },
+  '16142178': { name: 'gourav sarkar', url: 'https://www.pexels.com/@gourav-sarkar-462560178/' },
+  '19671388': { name: 'Ionela Mat', url: 'https://www.pexels.com/@ionela-mat-268382825/' },
 };
 
 export function recipeImageCreator(imageUrl: string): { name: string; url: string } {
@@ -74,7 +77,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'espaguetis-a-la-carbonara',
     title: 'Espaguetis a la carbonara sin nata',
     description: 'Inspirada en la carbonara romana: huevo, queso curado y pimienta. Cremosa sin nata y lista en menos de media hora.',
-    category: 'Clásicas', time: 25, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('546945'),
+    category: 'Clásicas', additionalCategories: ['Cremosas'], time: 25, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('546945'),
     imageAlt: 'Plato de espaguetis con salsa cremosa y queso rallado',
     ingredients: ['200 g de espaguetis', '100 g de guanciale o panceta', '2 huevos y 1 yema', '50 g de pecorino o parmesano', 'Pimienta negra recién molida'],
     steps: [
@@ -89,7 +92,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-al-pomodoro',
     title: 'Pasta al pomodoro de domingo',
     description: 'Una salsa de tomate cocinada despacio con ajo y albahaca que convierte cuatro ingredientes en un plato memorable.',
-    category: 'Con tomate', time: 35, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('31637793'),
+    category: 'Con tomate', additionalCategories: ['Clásicas', 'Vegetarianas'], time: 35, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('31637793'),
     imageAlt: 'Pasta italiana con tomate y hierbas frescas',
     ingredients: ['400 g de pasta corta o espaguetis', '700 g de tomate triturado', '2 dientes de ajo', 'Un manojo de albahaca fresca', 'Aceite de oliva y parmesano'],
     steps: [
@@ -104,7 +107,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'penne-allarrabbiata',
     title: 'Penne all’arrabbiata',
     description: 'Tomate, ajo y guindilla: una salsa romana con carácter que se prepara mientras hierve el agua de la pasta.',
-    category: 'Con tomate', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('39853054'),
+    category: 'Con tomate', additionalCategories: ['Clásicas', 'Vegetarianas'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('39853054'),
     imageAlt: 'Penne con salsa roja y hojas de albahaca',
     ingredients: ['350 g de penne', '400 g de tomate triturado', '2 dientes de ajo', '1 guindilla seca (al gusto)', 'Perejil fresco y aceite de oliva'],
     steps: [
@@ -119,7 +122,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'bucatini-allamatriciana',
     title: 'Bucatini all’amatriciana',
     description: 'Una receta del Lacio con tomate, guanciale y pecorino, perfecta para un almuerzo italiano sin complicaciones.',
-    category: 'Clásicas', time: 35, difficulty: 'Media', servings: 4, image: pexelsPhoto('37180268'),
+    category: 'Clásicas', additionalCategories: ['Con tomate'], time: 35, difficulty: 'Media', servings: 4, image: pexelsPhoto('37180268'),
     imageAlt: 'Bucatini con salsa de tomate y queso',
     ingredients: ['400 g de bucatini', '150 g de guanciale o panceta', '400 g de tomate pelado', '60 g de pecorino romano', 'Un chorrito de vino blanco y pimienta'],
     steps: [
@@ -134,7 +137,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pesto-genoves-casero',
     title: 'Pesto genovés casero',
     description: 'Albahaca, piñones y buen aceite para un pesto aromático. Hazlo en el mortero o con batidora y disfrútalo al momento.',
-    category: 'Vegetarianas', time: 20, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('30910495'),
+    category: 'Vegetarianas', additionalCategories: ['Clásicas'], time: 20, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('30910495'),
     imageAlt: 'Pasta con pesto verde y hojas frescas',
     ingredients: ['350 g de linguine o trofie', '50 g de hojas de albahaca', '30 g de piñones', '50 g de parmesano y pecorino', '1 diente de ajo y 100 ml de aceite de oliva'],
     steps: [
@@ -149,7 +152,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'lasana-a-la-bolonesa',
     title: 'Lasaña a la boloñesa de casa',
     description: 'Capas de pasta, ragú, bechamel y queso gratinado: la receta para reunir a todos alrededor de la mesa.',
-    category: 'Al horno', time: 105, difficulty: 'Media', servings: 6, image: pexelsPhoto('33312938'),
+    category: 'Al horno', additionalCategories: ['Clásicas', 'Con tomate'], time: 105, difficulty: 'Media', servings: 6, image: pexelsPhoto('33312938'),
     imageAlt: 'Lasaña casera gratinada y recién salida del horno',
     ingredients: ['12 láminas de lasaña', '500 g de carne picada', '700 g de tomate triturado', '500 ml de bechamel', '150 g de mozzarella y parmesano'],
     steps: [
@@ -164,7 +167,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'macarrones-con-tomate-y-queso',
     title: 'Macarrones con tomate y queso',
     description: 'El plato que sabe a infancia: macarrones tiernos, tomate casero y una capa generosa de queso fundido.',
-    category: 'Con tomate', time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('806357'),
+    category: 'Con tomate', additionalCategories: ['Clásicas', 'Vegetarianas'], time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('806357'),
     imageAlt: 'Macarrones con salsa de tomate y queso rallado',
     ingredients: ['350 g de macarrones', '500 g de tomate triturado', '1 cebolla pequeña', '100 g de queso rallado', 'Orégano, aceite de oliva y sal'],
     steps: [
@@ -179,7 +182,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'ragu-bolonesa-tradicional',
     title: 'Ragú boloñés tradicional',
     description: 'Una salsa de cocción lenta con carne, verduras y tomate, ideal para tagliatelle y para congelar en porciones.',
-    category: 'Con tomate', time: 135, difficulty: 'Media', servings: 6, image: pexelsPhoto('31637792'),
+    category: 'Con tomate', additionalCategories: ['Clásicas'], time: 135, difficulty: 'Media', servings: 6, image: pexelsPhoto('31637792'),
     imageAlt: 'Pasta con ragú de carne cocinado lentamente',
     ingredients: ['500 g de tagliatelle', '400 g de carne picada de ternera', '1 zanahoria, 1 rama de apio y 1 cebolla', '400 g de tomate triturado', '100 ml de leche y aceite de oliva'],
     steps: [
@@ -194,7 +197,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'espaguetis-alla-puttanesca',
     title: 'Espaguetis alla puttanesca',
     description: 'Aceitunas, alcaparras y tomate hacen esta salsa intensa, salina y muy rápida de preparar.',
-    category: 'Con tomate', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('35123972'),
+    category: 'Con tomate', additionalCategories: ['Clásicas', 'Vegetarianas'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('35123972'),
     imageAlt: 'Espaguetis con salsa de tomate, aceitunas y hierbas',
     ingredients: ['350 g de espaguetis', '400 g de tomate triturado', '80 g de aceitunas negras', '1 cucharada de alcaparras', '2 dientes de ajo y guindilla opcional'],
     steps: [
@@ -209,7 +212,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'cacio-e-pepe',
     title: 'Cacio e pepe cremosa',
     description: 'Solo pasta, pecorino y pimienta negra. El secreto está en emulsionar el queso con el agua de cocción.',
-    category: 'Clásicas', time: 20, difficulty: 'Media', servings: 2, image: pexelsPhoto('4518890'),
+    category: 'Clásicas', additionalCategories: ['Cremosas', 'Vegetarianas'], time: 20, difficulty: 'Media', servings: 2, image: pexelsPhoto('4518890'),
     imageAlt: 'Pasta larga con pimienta negra y queso rallado',
     ingredients: ['200 g de tonnarelli o espaguetis', '100 g de pecorino romano fino', '2 cucharaditas de pimienta negra', 'Sal para el agua'],
     steps: [
@@ -224,7 +227,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'fettuccine-alfredo',
     title: 'Fettuccine Alfredo',
     description: 'Una versión sencilla y sedosa del clásico romano con mantequilla y parmesano, sin necesidad de nata.',
-    category: 'Cremosas', time: 20, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('5531093'),
+    category: 'Cremosas', additionalCategories: ['Clásicas', 'Vegetarianas'], time: 20, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('5531093'),
     imageAlt: 'Fettuccine con salsa blanca y parmesano',
     ingredients: ['250 g de fettuccine', '70 g de mantequilla', '100 g de parmesano recién rallado', 'Pimienta negra y sal'],
     steps: [
@@ -239,7 +242,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'lasana-de-verduras-asadas',
     title: 'Lasaña de verduras asadas',
     description: 'Una lasaña colorida de calabacín, berenjena y pimiento con tomate y bechamel ligera.',
-    category: 'Al horno', time: 80, difficulty: 'Media', servings: 6, image: pexelsPhoto('37679127'),
+    category: 'Al horno', additionalCategories: ['Con tomate', 'Vegetarianas'], time: 80, difficulty: 'Media', servings: 6, image: pexelsPhoto('37679127'),
     imageAlt: 'Lasaña vegetariana con verduras y queso gratinado',
     ingredients: ['12 láminas de lasaña', '1 calabacín, 1 berenjena y 1 pimiento', '500 g de tomate triturado', '400 ml de bechamel', '120 g de mozzarella'],
     steps: [
@@ -254,7 +257,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-al-limon-y-ricotta',
     title: 'Pasta al limón y ricotta',
     description: 'Ligera, fresca y lista en minutos: ricotta cremosa, ralladura de limón y un toque de pimienta.',
-    category: 'Cremosas', time: 20, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('4162492'),
+    category: 'Cremosas', additionalCategories: ['Vegetarianas'], time: 20, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('4162492'),
     imageAlt: 'Pasta corta con ricotta y limón',
     ingredients: ['220 g de pasta corta', '150 g de ricotta', '1 limón sin tratar', '30 g de parmesano', 'Albahaca, aceite de oliva y pimienta'],
     steps: [
@@ -269,7 +272,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-cremosa-de-champinones',
     title: 'Pasta cremosa de champiñones',
     description: 'Champiñones dorados, ajo y una salsa suave para una cena reconfortante que se hace en una sola sartén.',
-    category: 'Cremosas', time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('19805083'),
+    category: 'Cremosas', additionalCategories: ['Vegetarianas'], time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('19805083'),
     imageAlt: 'Pasta con champiñones dorados y hierbas',
     ingredients: ['350 g de tagliatelle', '300 g de champiñones', '2 dientes de ajo', '150 ml de nata para cocinar', 'Tomillo y parmesano'],
     steps: [
@@ -284,7 +287,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-salmon-y-limon',
     title: 'Pasta con salmón y limón',
     description: 'Salmón tierno, limón y eneldo en una receta rápida que funciona igual de bien para comer o cenar.',
-    category: 'Marineras', time: 25, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('5192430'),
+    category: 'Marineras', additionalCategories: ['Cremosas'], time: 25, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('5192430'),
     imageAlt: 'Pasta con salmón y hierbas frescas',
     ingredients: ['220 g de pasta', '200 g de salmón sin piel', '150 ml de nata para cocinar', '1 limón', 'Eneldo, aceite de oliva y pimienta'],
     steps: [
@@ -299,7 +302,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-atun-y-tomate',
     title: 'Pasta con atún y tomate',
     description: 'Un básico de despensa con atún, tomate y aceitunas: sabroso, económico y listo en 25 minutos.',
-    category: 'Con tomate', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('11161425'),
+    category: 'Con tomate', additionalCategories: ['Marineras'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('11161425'),
     imageAlt: 'Pasta con tomate, atún y perejil',
     ingredients: ['350 g de fusilli', '2 latas de atún escurrido', '400 g de tomate triturado', '1 cebolla pequeña', 'Aceitunas negras y perejil'],
     steps: [
@@ -329,7 +332,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-a-los-cuatro-quesos',
     title: 'Pasta a los cuatro quesos',
     description: 'Una salsa fundente de quesos con personalidad para esos días en los que apetece un plato especial.',
-    category: 'Cremosas', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('31094837'),
+    category: 'Cremosas', additionalCategories: ['Vegetarianas'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('31094837'),
     imageAlt: 'Pasta bañada en salsa cremosa de quesos',
     ingredients: ['350 g de penne', '60 g de gorgonzola', '60 g de fontina o gouda', '40 g de parmesano y 40 g de mozzarella', '150 ml de leche y pimienta'],
     steps: [
@@ -344,7 +347,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-berenjena-y-tomate',
     title: 'Pasta con berenjena y tomate',
     description: 'Inspirada en la pasta alla Norma siciliana, con berenjena tierna, tomate y queso rallado.',
-    category: 'Vegetarianas', time: 40, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('28936956'),
+    category: 'Vegetarianas', additionalCategories: ['Con tomate', 'Clásicas'], time: 40, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('28936956'),
     imageAlt: 'Pasta con berenjena y salsa de tomate',
     ingredients: ['350 g de rigatoni', '1 berenjena grande', '500 g de tomate triturado', '1 diente de ajo', 'Ricotta salata o parmesano y albahaca'],
     steps: [
@@ -359,7 +362,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-pollo-y-pesto',
     title: 'Pasta con pollo y pesto',
     description: 'Pasta al pesto con tiras de pollo doradas, una combinación fácil que gusta a toda la familia.',
-    category: 'Cremosas', time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('18367331'),
+    category: 'Cremosas', additionalCategories: ['Con tomate'], time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('18367331'),
     imageAlt: 'Pasta verde al pesto con trozos de pollo',
     ingredients: ['350 g de fusilli', '300 g de pechuga de pollo', '120 g de pesto', '100 g de tomates cherry', 'Parmesano y aceite de oliva'],
     steps: [
@@ -389,7 +392,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-calabacin-y-parmesano',
     title: 'Pasta con calabacín y parmesano',
     description: 'Una salsa sedosa hecha con calabacín salteado y agua de pasta, sin nata y con mucho parmesano.',
-    category: 'Vegetarianas', time: 25, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('34326272'),
+    category: 'Vegetarianas', additionalCategories: ['Cremosas'], time: 25, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('34326272'),
     imageAlt: 'Pasta con calabacín y queso parmesano',
     ingredients: ['220 g de espaguetis', '2 calabacines medianos', '1 diente de ajo', '50 g de parmesano', 'Aceite de oliva y pimienta'],
     steps: [
@@ -404,7 +407,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-al-horno-con-mozzarella',
     title: 'Pasta al horno con mozzarella',
     description: 'Una fuente de pasta con tomate, mozzarella fundida y bordes crujientes para compartir.',
-    category: 'Al horno', time: 45, difficulty: 'Fácil', servings: 6, image: pexelsPhoto('31779545'),
+    category: 'Al horno', additionalCategories: ['Con tomate', 'Vegetarianas'], time: 45, difficulty: 'Fácil', servings: 6, image: pexelsPhoto('31779545'),
     imageAlt: 'Fuente de pasta gratinada con mozzarella',
     ingredients: ['400 g de rigatoni', '500 g de tomate triturado', '250 g de mozzarella', '1 cebolla', 'Albahaca y parmesano'],
     steps: [
@@ -419,7 +422,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'minestrone-con-pasta',
     title: 'Minestrone con pasta',
     description: 'La sopa italiana de verduras y alubias que reconforta en cualquier época del año.',
-    category: 'Vegetarianas', time: 50, difficulty: 'Fácil', servings: 6, image: pexelsPhoto('16355469'),
+    category: 'Vegetarianas', additionalCategories: ['Con tomate', 'Clásicas'], time: 50, difficulty: 'Fácil', servings: 6, image: pexelsPhoto('16355469'),
     imageAlt: 'Sopa de verduras con pasta pequeña',
     ingredients: ['120 g de pasta pequeña', '1 zanahoria, 1 rama de apio y 1 calabacín', '200 g de alubias cocidas', '400 g de tomate troceado', '1 litro de caldo vegetal y parmesano'],
     steps: [
@@ -434,7 +437,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'macarrones-con-chorizo',
     title: 'Macarrones con chorizo y tomate',
     description: 'Un clásico de cocina casera con chorizo, tomate especiado y macarrones al dente.',
-    category: 'Con tomate', time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('5419336'),
+    category: 'Con tomate', additionalCategories: ['Clásicas'], time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('5419336'),
     imageAlt: 'Macarrones con salsa de tomate y chorizo',
     ingredients: ['350 g de macarrones', '150 g de chorizo', '500 g de tomate triturado', '1 cebolla pequeña', 'Orégano y queso rallado'],
     steps: [
@@ -449,7 +452,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-espinacas-y-ricotta',
     title: 'Pasta con espinacas y ricotta',
     description: 'Espinacas frescas, ricotta y nuez moscada en una salsa suave que está lista en un momento.',
-    category: 'Vegetarianas', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('11813473'),
+    category: 'Vegetarianas', additionalCategories: ['Cremosas'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('11813473'),
     imageAlt: 'Pasta con espinacas y ricotta cremosa',
     ingredients: ['350 g de conchiglie', '200 g de espinacas frescas', '200 g de ricotta', '1 diente de ajo', 'Nuez moscada y parmesano'],
     steps: [
@@ -464,7 +467,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'carbonara-vegetariana-de-calabacin',
     title: 'Carbonara vegetariana de calabacín',
     description: 'Una alternativa sin carne con calabacín dorado, huevo y queso para una salsa brillante y ligera.',
-    category: 'Vegetarianas', time: 25, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('20051305'),
+    category: 'Vegetarianas', additionalCategories: ['Cremosas'], time: 25, difficulty: 'Fácil', servings: 2, image: pexelsPhoto('20051305'),
     imageAlt: 'Espaguetis con calabacín y salsa de huevo',
     ingredients: ['220 g de espaguetis', '1 calabacín', '2 huevos y 1 yema', '50 g de pecorino o parmesano', 'Pimienta negra y aceite de oliva'],
     steps: [
@@ -479,7 +482,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'linguine-alle-vongole',
     title: 'Linguine alle vongole',
     description: 'Almejas, ajo, perejil y vino blanco envuelven los linguine en un clásico marinero napolitano.',
-    category: 'Marineras', time: 30, difficulty: 'Media', servings: 4, image: pexelsPhoto('12015215'),
+    category: 'Marineras', additionalCategories: ['Clásicas'], time: 30, difficulty: 'Media', servings: 4, image: pexelsPhoto('12015215'),
     imageAlt: 'Pasta larga con almejas y perejil',
     ingredients: ['350 g de linguine', '1 kg de almejas limpias', '2 dientes de ajo', '100 ml de vino blanco', 'Perejil y aceite de oliva'],
     steps: [
@@ -494,7 +497,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'bolonesa-de-lentejas',
     title: 'Boloñesa de lentejas',
     description: 'Una salsa vegetal nutritiva y llena de sabor, perfecta con espaguetis o para rellenar una lasaña.',
-    category: 'Vegetarianas', time: 45, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('33217199'),
+    category: 'Vegetarianas', additionalCategories: ['Con tomate'], time: 45, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('33217199'),
     imageAlt: 'Pasta con salsa vegetal de lentejas y tomate',
     ingredients: ['350 g de espaguetis', '250 g de lentejas cocidas', '1 zanahoria, 1 rama de apio y 1 cebolla', '400 g de tomate triturado', 'Orégano y aceite de oliva'],
     steps: [
@@ -509,7 +512,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-tomates-cherry-y-feta',
     title: 'Pasta con tomates cherry y feta',
     description: 'Tomates asados y queso feta se convierten en una salsa cremosa con muy poco esfuerzo.',
-    category: 'Vegetarianas', time: 35, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('12354402'),
+    category: 'Vegetarianas', additionalCategories: ['Con tomate', 'Cremosas'], time: 35, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('12354402'),
     imageAlt: 'Pasta con tomates cherry asados y queso feta',
     ingredients: ['350 g de pasta corta', '400 g de tomates cherry', '180 g de queso feta', '2 dientes de ajo', 'Aceite de oliva y albahaca'],
     steps: [
@@ -524,7 +527,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-crema-de-calabaza',
     title: 'Pasta con crema de calabaza',
     description: 'Calabaza asada, salvia y queso convierten esta pasta otoñal en una receta suave y aromática.',
-    category: 'Vegetarianas', time: 45, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('38731672'),
+    category: 'Vegetarianas', additionalCategories: ['Cremosas'], time: 45, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('38731672'),
     imageAlt: 'Pasta con salsa naranja de calabaza',
     ingredients: ['350 g de rigatoni', '500 g de calabaza', '1 diente de ajo', '100 ml de caldo vegetal', 'Salvia, parmesano y aceite de oliva'],
     steps: [
@@ -539,7 +542,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'ensalada-de-pasta-mediterranea',
     title: 'Ensalada de pasta mediterránea',
     description: 'Una ensalada fresca para llevar con tomate, pepino, aceitunas y un aliño sencillo de limón.',
-    category: 'Vegetarianas', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('9399946'),
+    category: 'Vegetarianas', additionalCategories: ['Con tomate'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('9399946'),
     imageAlt: 'Ensalada fría de pasta con vegetales y aceitunas',
     ingredients: ['300 g de fusilli', '200 g de tomates cherry', '1 pepino pequeño', '100 g de aceitunas y 150 g de queso feta', 'Limón, aceite de oliva y orégano'],
     steps: [
@@ -554,7 +557,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-gratinada-con-bechamel',
     title: 'Pasta gratinada con bechamel',
     description: 'Pasta corta, bechamel casera y queso dorado: una receta de horno que nunca falla.',
-    category: 'Al horno', time: 50, difficulty: 'Media', servings: 6, image: pexelsPhoto('32083398'),
+    category: 'Al horno', additionalCategories: ['Cremosas', 'Vegetarianas'], time: 50, difficulty: 'Media', servings: 6, image: pexelsPhoto('32083398'),
     imageAlt: 'Pasta al horno con bechamel dorada',
     ingredients: ['400 g de macarrones', '40 g de mantequilla', '40 g de harina', '600 ml de leche', '150 g de queso rallado y nuez moscada'],
     steps: [
@@ -584,7 +587,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-con-salsa-rosa-de-tomate',
     title: 'Pasta con salsa rosa de tomate',
     description: 'Tomate y un poco de nata se unen en una salsa suave, ideal para penne y para toda la familia.',
-    category: 'Cremosas', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('16525900'),
+    category: 'Cremosas', additionalCategories: ['Con tomate', 'Vegetarianas'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('16525900'),
     imageAlt: 'Pasta penne con salsa rosa cremosa',
     ingredients: ['350 g de penne', '400 g de tomate triturado', '120 ml de nata para cocinar', '1 chalota', 'Albahaca y parmesano'],
     steps: [
@@ -599,7 +602,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-al-pesto-rosso',
     title: 'Pasta al pesto rosso',
     description: 'Tomates secos, almendras y albahaca para un pesto rojo intenso que se prepara en cinco minutos.',
-    category: 'Vegetarianas', time: 20, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('4748540'),
+    category: 'Vegetarianas', additionalCategories: ['Con tomate'], time: 20, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('4748540'),
     imageAlt: 'Pasta con pesto rojo y queso rallado',
     ingredients: ['350 g de fusilli', '100 g de tomates secos en aceite', '30 g de almendras', '30 g de parmesano', 'Albahaca y aceite de oliva'],
     steps: [
@@ -614,7 +617,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'espaguetis-aglio-e-olio',
     title: 'Espaguetis aglio e olio con ajo y guindilla',
     description: 'Una pasta sencilla de ajo, aceite de oliva y guindilla, ligada con agua de cocción y perejil fresco.',
-    category: 'Clásicas', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('36430297'),
+    category: 'Clásicas', additionalCategories: ['Vegetarianas'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('36430297'),
     imageAlt: 'Espaguetis aglio e olio con perejil y aceitunas', imageIllustrative: true,
     datePublished: '2026-11-30', dateModified: '2026-11-30', cuisine: 'Italiana',
     ingredients: ['350 g de espaguetis', '4 dientes de ajo', '60 ml de aceite de oliva', '1 guindilla seca, al gusto', 'Perejil fresco y sal'],
@@ -646,7 +649,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'lasana-de-atun-y-tomate',
     title: 'Lasaña de atún y tomate',
     description: 'Láminas de pasta con atún, tomate y bechamel, terminadas con queso gratinado para compartir.',
-    category: 'Al horno', time: 65, difficulty: 'Media', servings: 4, image: pexelsPhoto('31779544'),
+    category: 'Al horno', additionalCategories: ['Con tomate', 'Marineras'], time: 65, difficulty: 'Media', servings: 4, image: pexelsPhoto('31779544'),
     imageAlt: 'Lasaña con salsa de tomate y queso gratinado', imageIllustrative: true,
     datePublished: '2026-11-30', dateModified: '2026-11-30', cuisine: 'Mediterránea',
     ingredients: ['9 láminas de lasaña', '3 latas de atún, unos 240 g escurridos', '500 g de tomate triturado', '1 cebolla', '500 ml de bechamel preparada', '100 g de queso rallado', 'Aceite de oliva y sal'],
@@ -694,7 +697,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'pasta-e-ceci',
     title: 'Pasta e ceci: pasta con garbanzos',
     description: 'Un plato de cuchara con pasta corta, garbanzos y romero, reconfortante y sencillo de preparar.',
-    category: 'Vegetarianas', time: 35, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('33597401'),
+    category: 'Vegetarianas', additionalCategories: ['Con tomate', 'Clásicas'], time: 35, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('33597401'),
     imageAlt: 'Sopa de garbanzos con verduras servida en un cuenco', imageIllustrative: true,
     datePublished: '2026-11-30', dateModified: '2026-11-30', cuisine: 'Italiana',
     ingredients: ['200 g de pasta corta pequeña', '400 g de garbanzos cocidos y escurridos', '1 cebolla pequeña', '1 diente de ajo', '200 g de tomate triturado', '750 ml de caldo vegetal', 'Romero y aceite de oliva'],
@@ -726,7 +729,7 @@ const RECIPE_DATA: Recipe[] = [
     slug: 'ensalada-de-pasta-garbanzos-y-verduras',
     title: 'Ensalada de pasta con garbanzos y verduras',
     description: 'Pasta corta, garbanzos y verduras frescas con aliño de limón: una ensalada fácil de llevar.',
-    category: 'Vegetarianas', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('6541815'),
+    category: 'Vegetarianas', additionalCategories: ['Con tomate'], time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('6541815'),
     imageAlt: 'Ensalada de pasta con garbanzos, hierbas y limón', imageIllustrative: true,
     datePublished: '2026-11-30', dateModified: '2026-11-30', cuisine: 'Mediterránea',
     ingredients: ['300 g de pasta corta', '400 g de garbanzos cocidos y escurridos', '200 g de tomates cherry', '1 pepino pequeño', '1 limón', 'Aceite de oliva, perejil y sal'],
@@ -738,11 +741,59 @@ const RECIPE_DATA: Recipe[] = [
       'Incorpora el perejil y sirve o refrigera enseguida en un recipiente cerrado. Si la transportas, mantenla fría hasta el momento de comer.',
     ],
   },
+  {
+    slug: 'pasta-con-guisantes-y-limon',
+    title: 'Pasta con guisantes y limón',
+    description: 'Guisantes tiernos, limón y parmesano en una salsa sencilla que se prepara mientras se cuece la pasta.',
+    category: 'Vegetarianas', time: 25, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('18712234'),
+    imageAlt: 'Pasta con verduras y guisantes en un plato', imageIllustrative: true,
+    datePublished: '2026-12-04', cuisine: 'Mediterránea',
+    ingredients: ['350 g de pasta corta', '300 g de guisantes congelados', '1 cebolla pequeña', '1 limón', '50 g de parmesano', 'Aceite de oliva, pimienta y sal'],
+    steps: [
+      'Pica la cebolla y lava el limón. Ralla solo la parte amarilla de la piel y reserva el zumo para añadirlo poco a poco.',
+      'Cuece la pasta en agua con sal siguiendo las instrucciones del paquete. Añade los guisantes durante los últimos minutos, siguiendo también las indicaciones de su envase.',
+      'Mientras tanto, cocina la cebolla con un poco de aceite a fuego medio-bajo hasta que esté tierna, removiendo para que no se queme.',
+      'Reserva una taza de agua de cocción y escurre la pasta con los guisantes. Pásalos a la sartén y mezcla con la cebolla y unas cucharadas del agua.',
+      'Apaga el fuego y añade parmesano, ralladura y un poco de zumo. Remueve, ajusta la textura con agua reservada y termina con pimienta antes de servir.',
+    ],
+  },
+  {
+    slug: 'pasta-con-pimientos-asados-y-almendras',
+    title: 'Pasta con pimientos asados y almendras',
+    description: 'Pimientos asados triturados con almendras y ajo para una salsa de pasta suave y llena de color.',
+    category: 'Vegetarianas', additionalCategories: ['Cremosas'], time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('16142178'),
+    imageAlt: 'Espaguetis con verduras asadas y hierbas', imageIllustrative: true,
+    datePublished: '2026-12-04', cuisine: 'Mediterránea',
+    ingredients: ['350 g de espaguetis', '300 g de pimientos rojos asados y escurridos', '40 g de almendras naturales', '1 diente de ajo', 'Aceite de oliva, perejil y sal'],
+    steps: [
+      'Escurre los pimientos asados y pela el ajo. Reserva unas tiras de pimiento y unas almendras para terminar los platos.',
+      'Tuesta las almendras en una sartén seca a fuego medio-bajo, removiendo hasta que desprendan aroma. Retíralas antes de que se oscurezcan y deja que se templen.',
+      'Tritura los pimientos con las almendras restantes, el ajo y un poco de aceite hasta obtener una salsa. Añade unas cucharadas de agua si resulta demasiado espesa.',
+      'Cuece los espaguetis en agua con sal hasta que estén al dente. Reserva una taza del agua de cocción antes de escurrirlos.',
+      'Calienta la salsa suavemente en una sartén, mezcla con la pasta y ajusta con el agua reservada. Sirve con las tiras de pimiento, las almendras picadas y perejil.',
+    ],
+  },
+  {
+    slug: 'pasta-con-caballa-y-tomate',
+    title: 'Pasta con caballa y tomate',
+    description: 'Caballa en conserva y salsa de tomate con cebolla para una pasta marinera práctica y sabrosa.',
+    category: 'Marineras', additionalCategories: ['Con tomate'], time: 30, difficulty: 'Fácil', servings: 4, image: pexelsPhoto('19671388'),
+    imageAlt: 'Plato de pasta marinera con tomates y hierbas', imageIllustrative: true,
+    datePublished: '2026-12-04', cuisine: 'Mediterránea',
+    ingredients: ['350 g de pasta corta', '2 latas de caballa, unos 180 g escurridos', '400 g de tomate triturado', '1 cebolla pequeña', '1 diente de ajo', 'Aceite de oliva, perejil y pimienta'],
+    steps: [
+      'Pica la cebolla y el ajo. Escurre la caballa y revisa que no queden espinas duras antes de separar el pescado en trozos.',
+      'Sofríe la cebolla con un poco de aceite a fuego medio-bajo hasta que esté tierna. Añade el ajo y remueve brevemente sin que se oscurezca.',
+      'Incorpora el tomate y cocina a fuego suave unos 15 minutos, removiendo de vez en cuando, hasta que la salsa pierda el sabor crudo y espese.',
+      'Cuece la pasta siguiendo el paquete. Reserva una taza de agua de cocción, escúrrela y añádela a la sartén con la salsa.',
+      'Incorpora la caballa y caliéntala suavemente mientras mezclas. Añade agua reservada si hace falta, prueba antes de salar y termina con perejil y pimienta.',
+    ],
+  },
 ];
 
 export const RECIPES: Recipe[] = RECIPE_DATA.map((recipe) => ({
   ...recipe,
   datePublished: recipe.datePublished ?? '2026-11-10',
-  dateModified: recipe.dateModified ?? '2026-11-10',
+  dateModified: recipe.dateModified && recipe.dateModified > '2026-12-04' ? recipe.dateModified : '2026-12-04',
   cuisine: recipe.cuisine ?? (recipe.slug === 'macarrones-con-chorizo' ? 'Española' : 'Italiana'),
 }));

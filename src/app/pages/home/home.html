@@ -68,6 +68,10 @@
     </label>
   </div>
 
+  @if (selectedCategory() === 'Vegetarianas') {
+    <p class="results-count">Algunos quesos pueden contener cuajo animal; elige versiones aptas para vegetarianos.</p>
+  }
+
   <p class="results-count" aria-live="polite">
     {{ visibleRecipes().length }} {{ visibleRecipes().length === 1 ? 'receta' : 'recetas' }}
     @if (selectedCategory() !== 'Todas') { <span>en {{ selectedCategory() }}</span> }
@@ -85,7 +89,7 @@
             loading="lazy"
             decoding="async"
           />
-          <span class="recipe-category">{{ recipe.category }}</span>
+          <span class="recipe-category">{{ selectedCategory() === 'Todas' ? recipe.category : selectedCategory() }}</span>
           <span class="image-arrow" aria-hidden="true">↗</span>
         </a>
         <div class="recipe-card-body">
