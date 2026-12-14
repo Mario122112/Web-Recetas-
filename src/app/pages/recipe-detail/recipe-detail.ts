@@ -228,11 +228,6 @@ export class RecipeDetailPage implements OnInit, OnDestroy {
             text,
             url: `${canonicalUrl}#paso-${index + 1}`,
           })),
-          author: {
-            '@type': 'Person',
-            name: 'Mario Galindo',
-            url: `${SITE_ORIGIN}/sobre-nosotros`,
-          },
           mainEntityOfPage: canonicalUrl,
         },
         {

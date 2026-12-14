@@ -151,4 +151,34 @@ describe('App', () => {
     expect(harness.routeNativeElement?.querySelector('#nutricion details')?.textContent).toContain('Caballa en conserva');
     expect(harness.routeNativeElement?.querySelector('#nutricion')?.textContent).not.toContain('guanciale');
   });
+
+  it('uses the requested email on contact, privacy and legal pages', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/contacto');
+    const link = harness.routeNativeElement?.querySelector<HTMLAnchorElement>('a[href*="mail.google.com"]');
+    expect(new URL(link!.href).searchParams.get('to')).toBe('cuentaclaracalc@gmail.com');
+
+    for (const path of ['/privacidad', '/aviso-legal']) {
+      await harness.navigateByUrl(path);
+      expect(harness.routeNativeElement?.textContent).toContain('cuentaclaracalc@gmail.com');
+    }
+  });
+
+  it('uses the non-www canonical URL for recipes and information pages', async () => {
+    const harness = await RouterTestingHarness.create();
+    for (const path of ['/receta/pasta-al-pesto-rosso', '/privacidad']) {
+      await harness.navigateByUrl(path);
+      const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      expect(canonical?.href).toBe(`https://macarronescontomatico.es${path}`);
+      expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(canonical?.href);
+    }
+  });
+
+  it('does not expose a personal author in recipe content or structured data', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/receta/pasta-al-pesto-rosso');
+    expect(harness.routeNativeElement?.querySelector('.recipe-byline')).toBeNull();
+    const schema = JSON.parse(document.getElementById('recipe-jsonld')!.textContent!);
+    expect(schema['@graph'][0].author).toBeUndefined();
+  });
 });

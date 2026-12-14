@@ -60,13 +60,6 @@
   line-height: 1.8;
 }
 
-.recipe-heading > .recipe-byline {
-  margin-top: -19px;
-  margin-bottom: 22px;
-  color: var(--muted);
-  font-size: var(--text-xs);
-}
-
 .recipe-facts {
   display: flex;
   flex-wrap: wrap;

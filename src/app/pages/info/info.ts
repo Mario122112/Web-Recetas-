@@ -66,9 +66,9 @@ const CONTENT: Record<string, InfoContent> = {
       {
         heading: 'Correo electrónico',
         paragraphs: [
-          'El responsable editorial es Mario Galindo, con ubicación declarada en Murcia, España. Pulsa el enlace para abrir Gmail y redactar tu mensaje.',
+          'Pulsa el enlace para abrir Gmail y redactar tu mensaje.',
         ],
-        links: [{ label: 'Enviar un correo', url: 'https://mail.google.com/mail/?view=cm&fs=1&to=mariogalindoperez6%40gmail.com' }],
+        links: [{ label: 'Enviar un correo', url: 'https://mail.google.com/mail/?view=cm&fs=1&to=cuentaclaracalc%40gmail.com' }],
       },
     ],
   },
@@ -80,7 +80,7 @@ const CONTENT: Record<string, InfoContent> = {
       {
         heading: 'Responsable y contacto',
         paragraphs: [
-          'El responsable editorial de este sitio es Mario Galindo, con ubicación declarada en Murcia, España. Para consultas relacionadas con privacidad puedes escribir a mariogalindoperez6@gmail.com.',
+          'Para consultas relacionadas con privacidad puedes escribir a cuentaclaracalc@gmail.com.',
         ],
       },
       {
@@ -125,7 +125,7 @@ const CONTENT: Record<string, InfoContent> = {
       {
         heading: 'Titular y contacto',
         paragraphs: [
-          'Titular editorial: Mario Galindo. Ubicación declarada: Murcia, España. Correo de contacto: mariogalindoperez6@gmail.com.',
+          'Correo de contacto: cuentaclaracalc@gmail.com.',
           'Macarrones con Tomatico es un recetario de pasta con finalidad informativa y culinaria.',
         ],
       },
