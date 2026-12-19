@@ -5,8 +5,8 @@ import { getNutritionEstimate } from './recipe-nutrition-estimates';
 import { RECIPES, recipeImageCreator, recipeImageSrcSet } from './recipes';
 
 describe('recipe collection', () => {
-  it('contains all 47 complete recipes with unique slugs, titles, descriptions, and photos', () => {
-    expect(RECIPES).toHaveLength(47);
+  it('contains all 50 complete recipes with unique slugs, titles, descriptions, and photos', () => {
+    expect(RECIPES).toHaveLength(50);
     expect(new Set(RECIPES.map(({ slug }) => slug)).size).toBe(RECIPES.length);
     expect(new Set(RECIPES.map(({ title }) => title)).size).toBe(RECIPES.length);
     expect(new Set(RECIPES.map(({ description }) => description)).size).toBe(RECIPES.length);
@@ -35,14 +35,16 @@ describe('recipe collection', () => {
       'pasta-con-guisantes-y-limon', 'pasta-con-pimientos-asados-y-almendras', 'pasta-con-caballa-y-tomate',
     ];
     expect(RECIPES.filter(({ slug }) => latestSlugs.includes(slug))).toHaveLength(latestSlugs.length);
+    const decemberSlugs = ['espaguetis-con-champinones-y-tomate', 'pasta-con-brocoli-y-garbanzos', 'pasta-con-pollo-champinones-y-tomate'];
+    expect(RECIPES.filter(({ slug }) => decemberSlugs.includes(slug))).toHaveLength(decemberSlugs.length);
     expect(RECIPES.every(({ slug, datePublished, dateModified, cuisine }) => {
-      const expectedDate = latestSlugs.includes(slug) ? '2026-12-04' : newSlugs.includes(slug) ? '2026-11-30' : '2026-11-10';
-      return datePublished === expectedDate && dateModified === '2026-12-04' && Boolean(cuisine);
+      const expectedDate = decemberSlugs.includes(slug) ? '2026-12-19' : latestSlugs.includes(slug) ? '2026-12-04' : newSlugs.includes(slug) ? '2026-11-30' : '2026-11-10';
+      return datePublished === expectedDate && dateModified === (decemberSlugs.includes(slug) ? '2026-12-19' : '2026-12-04') && Boolean(cuisine);
     })).toBe(true);
     expect(RECIPES.find(({ slug }) => slug === 'macarrones-con-chorizo')?.cuisine).toBe('Española');
-    expect(RECIPES.filter(({ slug }) => slug !== 'macarrones-con-chorizo' && !newSlugs.includes(slug) && !latestSlugs.includes(slug))
+    expect(RECIPES.filter(({ slug }) => slug !== 'macarrones-con-chorizo' && !newSlugs.includes(slug) && !latestSlugs.includes(slug) && !decemberSlugs.includes(slug))
       .every(({ cuisine }) => cuisine === 'Italiana')).toBe(true);
-    for (const recipe of RECIPES.filter(({ slug }) => newSlugs.includes(slug) || latestSlugs.includes(slug))) {
+    for (const recipe of RECIPES.filter(({ slug }) => newSlugs.includes(slug) || latestSlugs.includes(slug) || decemberSlugs.includes(slug))) {
       expect(recipe.imageIllustrative).toBe(true);
       expect(recipeImageCreator(recipe.image).url).toMatch(/^https:\/\/www\.pexels\.com\/@/);
     }

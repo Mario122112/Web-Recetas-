@@ -8,6 +8,48 @@ export interface RecipeGuide {
 }
 
 export const RECIPE_GUIDES: Record<string, RecipeGuide> = {
+  'pasta-con-pollo-champinones-y-tomate': {
+    ingredientNotes: 'La pechuga aporta proteínas y los champiñones se doran antes de añadir el tomate. La salsa debe cocinarse hasta que el pollo esté completamente hecho.',
+    prep: 'Limpia y corta los champiñones y pica el ajo. Corta después el pollo con utensilios separados y lávate las manos antes de tocar otros ingredientes.',
+    tips: ['Corta el pollo en dados parecidos para que se cocinen de manera uniforme.', 'Reserva el pollo dorado en un plato limpio, no en el que contenía la carne cruda.', 'Reparte los champiñones en la sartén para facilitar su dorado.', 'Comprueba que el centro del pollo alcance 74 °C con un termómetro.', 'Usa unas cucharadas del agua de la pasta para ajustar la salsa de tomate.'],
+    troubleshooting: ['Pollo poco hecho: prolonga la cocción y vuelve a comprobar la temperatura interior.', 'Champiñones aguados: deja evaporar el líquido antes de añadir el tomate.', 'Salsa muy espesa: aligérala con agua de cocción poco a poco.', 'Tomate demasiado líquido: cocina la salsa destapada unos minutos más.'],
+    storage: 'Enfría las sobras pronto y guárdalas tapadas en la nevera. Recalienta completamente hasta que el centro alcance 74 °C; añade un poco de agua si la pasta se ha secado.',
+    faqs: [
+      { question: '¿Cómo sé si el pollo de esta pasta está hecho?', answer: 'Comprueba con un termómetro que el centro de los dados alcance 74 °C antes de servir.' },
+      { question: '¿Puedo usar contramuslo en lugar de pechuga?', answer: 'Sí, deshuésalo, córtalo en dados y comprueba igualmente que alcance 74 °C en el centro.' },
+      { question: '¿Se pueden preparar los champiñones con antelación?', answer: 'Puedes limpiarlos y cortarlos antes; mantenlos refrigerados y separados del pollo crudo.' },
+      { question: '¿Qué pasta acompaña al pollo y la salsa de tomate?', answer: 'Macarrones, fusilli o cualquier pasta corta recogen bien la salsa y los trozos.' },
+      { question: '¿Cómo recaliento esta pasta con pollo?', answer: 'Añade un poco de agua si hace falta y calienta las sobras hasta que el centro alcance 74 °C.' },
+    ],
+  },
+  'espaguetis-con-champinones-y-tomate': {
+    ingredientNotes: 'Los champiñones aportan sabor al dorarse y los tomates cherry sueltan el jugo que forma la base de la salsa. El perejil se añade al final.',
+    prep: 'Limpia y corta los champiñones, parte los tomates y pica ajo y perejil antes de poner la sartén al fuego.',
+    tips: ['Corta los champiñones de grosor parecido para que se cocinen por igual.', 'Dora las setas sin llenar demasiado la sartén.', 'Incorpora el ajo después del dorado para evitar que se queme.', 'Reserva agua de los espaguetis antes de escurrirlos.', 'Mezcla la pasta con los jugos del tomate justo antes de servir.'],
+    troubleshooting: ['Champiñones pálidos: cocínalos por tandas para que tengan espacio.', 'Tomates secos: añade una cucharada de agua de cocción.', 'Salsa demasiado líquida: deja que los tomates reduzcan un poco antes de añadir la pasta.', 'Ajo amargo: si se ha quemado, prepara la base de nuevo con ajo fresco.'],
+    storage: 'Enfría las sobras pronto y guárdalas tapadas en la nevera. Recalienta completamente con un poco de agua; los champiñones perderán parte de su textura dorada.',
+    faqs: [
+      { question: '¿Puedo usar tomates grandes en estos espaguetis?', answer: 'Sí, córtalos en dados y cocínalos hasta que estén tiernos y hayan soltado jugo.' },
+      { question: '¿Cómo limpio los champiñones para esta salsa?', answer: 'Retira la tierra con un paño o cepillo y desecha las partes estropeadas.' },
+      { question: '¿Qué hago si los champiñones sueltan mucha agua?', answer: 'Deja que se evapore antes de añadir el ajo y cocina por tandas si la sartén está llena.' },
+      { question: '¿Puedo cambiar los espaguetis por pasta corta?', answer: 'Sí, ajusta la cocción al envase y mezcla la pasta elegida con los jugos de la sartén.' },
+      { question: '¿Cuándo incorporo el perejil a los champiñones?', answer: 'Al final, justo antes de servir, para que conserve su aroma fresco.' },
+    ],
+  },
+  'pasta-con-brocoli-y-garbanzos': {
+    ingredientNotes: 'Los garbanzos se pesan una vez cocidos y escurridos. El brócoli se cuece con la pasta y el ajo perfuma el aceite.',
+    prep: 'Separa el brócoli en ramilletes pequeños, enjuaga los garbanzos y pica el ajo. Comprueba el tiempo de la pasta para añadir el brócoli al final.',
+    tips: ['Usa ramilletes pequeños para que el brócoli se haga de manera uniforme.', 'Calcula cuatro o cinco minutos de cocción para los ramilletes.', 'Escurre los garbanzos antes de pasarlos a la sartén.', 'Aplasta algunos garbanzos para dar cuerpo a la salsa.', 'Agrega agua de cocción poco a poco hasta ligar el conjunto.'],
+    troubleshooting: ['Brócoli duro: cuécelo un poco más y comprueba el tallo antes de escurrir.', 'Brócoli demasiado blando: incorpóralo más tarde la próxima vez.', 'Mezcla seca: añade más agua de cocción y remueve.', 'Sabor salado: prueba los garbanzos de conserva antes de corregir la sal.'],
+    storage: 'Enfría las sobras pronto, refrigéralas en un recipiente cerrado y recalienta completamente con un chorrito de agua. La pasta puede absorber líquido durante el reposo.',
+    faqs: [
+      { question: '¿Se pueden usar garbanzos de bote con el brócoli?', answer: 'Sí, enjuágalos y escúrrelos antes de calentarlos en la sartén.' },
+      { question: '¿Cuánto tiempo cuezo el brócoli con la pasta?', answer: 'Añádelo los últimos cuatro o cinco minutos y comprueba que los ramilletes estén tiernos.' },
+      { question: '¿Por qué se aplastan algunos garbanzos?', answer: 'Al mezclarse con el agua de cocción ayudan a formar una salsa ligera sin nata.' },
+      { question: '¿Sirve el brócoli congelado para este plato?', answer: 'Sí; sigue las indicaciones del envase y ajusta el momento de añadirlo según su tiempo de cocción.' },
+      { question: '¿Se puede preparar esta pasta con antelación?', answer: 'Puedes cortar el brócoli y escurrir los garbanzos antes; cuece y mezcla la pasta cuando vayas a comer.' },
+    ],
+  },
   'espaguetis-a-la-carbonara': {
     ingredientNotes: 'El guanciale o la panceta aporta la grasa que liga la pasta; el pecorino es más salino que el parmesano. El huevo y el agua de cocción forman la salsa: no hace falta nata.',
     prep: 'Ralla el queso fino, corta la carne en tiras y bate huevo, queso y pimienta antes de cocer la pasta. Ten preparado un bol templado y una taza para reservar agua de cocción.',

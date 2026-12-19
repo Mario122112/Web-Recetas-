@@ -1,4 +1,5 @@
 export const RECIPE_NUTRITION: Record<string, string> = {
+  'pasta-con-pollo-champinones-y-tomate': 'La pasta aporta hidratos de carbono y el pollo aporta proteínas. Los champiñones y el tomate suman fibra y micronutrientes; el aceite de oliva aporta grasas principalmente insaturadas.',
   'espaguetis-a-la-carbonara': 'La pasta aporta hidratos de carbono; el huevo y el queso aportan proteínas. El guanciale y el queso también aportan grasas y sal, por lo que conviene probar antes de salar.',
   'pasta-al-pomodoro': 'La pasta aporta hidratos de carbono y el tomate aporta fibra y micronutrientes. El aceite de oliva suma grasas principalmente insaturadas; el parmesano, si se añade, aporta proteínas y calcio.',
   'penne-allarrabbiata': 'Los penne aportan hidratos de carbono y el tomate aporta fibra y micronutrientes. El aceite de oliva añade grasas principalmente insaturadas; la cantidad de guindilla se puede ajustar al gusto.',
@@ -46,4 +47,6 @@ export const RECIPE_NUTRITION: Record<string, string> = {
   'pasta-con-guisantes-y-limon': 'La pasta aporta hidratos de carbono y los guisantes aportan proteínas vegetales y fibra. El parmesano suma proteínas y calcio, además de grasas y sal.',
   'pasta-con-pimientos-asados-y-almendras': 'La pasta aporta hidratos de carbono y los pimientos aportan fibra y micronutrientes. Las almendras aportan proteínas vegetales, fibra y grasas principalmente insaturadas.',
   'pasta-con-caballa-y-tomate': 'La pasta aporta hidratos de carbono y la caballa aporta proteínas y grasas omega-3. El tomate y la cebolla suman fibra; la sal depende de la conserva.',
+  'espaguetis-con-champinones-y-tomate': 'Los espaguetis aportan hidratos de carbono y los champiñones y tomates aportan fibra y micronutrientes. El aceite de oliva suma grasas principalmente insaturadas.',
+  'pasta-con-brocoli-y-garbanzos': 'La pasta aporta hidratos de carbono y los garbanzos aportan proteínas vegetales y fibra. El brócoli suma fibra y micronutrientes; el aceite de oliva aporta grasas principalmente insaturadas.',
 };

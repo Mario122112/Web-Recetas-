@@ -73,6 +73,7 @@ type FoodKey = keyof typeof foods;
 type IngredientEstimate = readonly [food: FoodKey, grams: number];
 
 const ingredients: Record<string, readonly IngredientEstimate[]> = {
+  'pasta-con-pollo-champinones-y-tomate': [['pasta', 350], ['chicken', 400], ['mushrooms', 250], ['tomato', 400], ['garlic', 6], ['oil', 18], ['parsley', 10]],
   'espaguetis-a-la-carbonara': [['pasta', 200], ['bacon', 100], ['egg', 100], ['yolk', 17], ['parmesan', 50]],
   'pasta-al-pomodoro': [['pasta', 400], ['tomato', 700], ['garlic', 6], ['basil', 20], ['oil', 20], ['parmesan', 40]],
   'penne-allarrabbiata': [['pasta', 350], ['tomato', 400], ['garlic', 6], ['parsley', 10], ['oil', 20]],
@@ -120,6 +121,8 @@ const ingredients: Record<string, readonly IngredientEstimate[]> = {
   'pasta-con-guisantes-y-limon': [['pasta', 350], ['peas', 300], ['onion', 100], ['lemon', 20], ['parmesan', 50], ['oil', 20]],
   'pasta-con-pimientos-asados-y-almendras': [['pasta', 350], ['cannedPepper', 300], ['almonds', 40], ['garlic', 3], ['oil', 20], ['parsley', 10]],
   'pasta-con-caballa-y-tomate': [['pasta', 350], ['mackerel', 180], ['tomato', 400], ['onion', 100], ['garlic', 3], ['oil', 20], ['parsley', 10]],
+  'espaguetis-con-champinones-y-tomate': [['pasta', 350], ['mushrooms', 300], ['freshTomato', 400], ['garlic', 6], ['oil', 18], ['parsley', 10]],
+  'pasta-con-brocoli-y-garbanzos': [['pasta', 350], ['broccoli', 400], ['chickpeas', 400], ['garlic', 6], ['oil', 18], ['parsley', 10]],
 };
 
 export function getNutritionEstimate(slug: string, servings: number) {

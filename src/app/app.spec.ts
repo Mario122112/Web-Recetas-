@@ -85,6 +85,40 @@ describe('App', () => {
     expect(recipeCard(mackerel)).toBeFalsy();
   });
 
+  it('finds the latest recipes by category and renders their complete details', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const tomatoButton = Array.from(compiled.querySelectorAll('.category-chip'))
+      .find((button) => button.textContent?.trim() === 'Con tomate') as HTMLButtonElement;
+    tomatoButton.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('a[href="/receta/espaguetis-con-champinones-y-tomate"]')).toBeTruthy();
+    expect(compiled.querySelector('a[href="/receta/pasta-con-pollo-champinones-y-tomate"]')).toBeTruthy();
+    expect(compiled.querySelector('a[href="/receta/pasta-con-brocoli-y-garbanzos"]')).toBeFalsy();
+
+    const search = compiled.querySelector('input[type="search"]') as HTMLInputElement;
+    search.value = 'champiñones';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(compiled.querySelector('a[href="/receta/espaguetis-con-champinones-y-tomate"]')).toBeTruthy();
+
+    const harness = await RouterTestingHarness.create();
+    for (const [slug, ingredient] of [
+      ['espaguetis-con-champinones-y-tomate', 'champiñones'],
+      ['pasta-con-brocoli-y-garbanzos', 'garbanzos'],
+      ['pasta-con-pollo-champinones-y-tomate', 'pollo'],
+    ]) {
+      await harness.navigateByUrl(`/receta/${slug}`);
+      const page = harness.routeNativeElement!;
+      expect(page.querySelector('#ingredientes')?.textContent?.toLowerCase()).toContain(ingredient);
+      expect(page.querySelectorAll('#preparacion .step-list li')).toHaveLength(5);
+      expect(page.querySelector('#nutricion')?.textContent).toContain('kcal');
+      expect(page.querySelector('#consejos')).toBeTruthy();
+      expect(page.querySelector('#preguntas')).toBeTruthy();
+    }
+  });
+
   it('shows every recipe in the full list and all tomato recipes in the tomato filter', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();

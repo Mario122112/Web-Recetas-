@@ -6,6 +6,24 @@ export interface RecipeEditorial {
 }
 
 export const RECIPE_EDITORIAL: Record<string, RecipeEditorial> = {
+  'pasta-con-pollo-champinones-y-tomate': {
+    introduction: 'Esta receta combina pollo y champiñones con una salsa sencilla de tomate y ajo. Dorar los ingredientes antes de añadir el tomate ayuda a desarrollar su sabor, mientras la cocción final une el conjunto. Es una opción de diario que se puede acompañar con una ensalada.',
+    technique: 'Dora el pollo en dados de tamaño similar y resérvalo en un plato limpio. Cocina los champiñones sin amontonarlos, incorpora el tomate y devuelve el pollo a la sartén. Comprueba con un termómetro que el centro del pollo alcance 74 °C antes de servir.',
+    variations: 'Puedes usar otra forma de pasta o añadir verduras como calabacín en dados, cocinándolas hasta que estén tiernas antes del tomate. Si prefieres una salsa más fina, tritura el tomate antes de incorporarlo. Ajusta la textura al final con pequeñas cantidades de agua de cocción.',
+    serving: 'Sirve recién mezclada con perejil fresco y pimienta al gusto.',
+  },
+  'espaguetis-con-champinones-y-tomate': {
+    introduction: 'Los champiñones dorados y los tomates cherry forman una salsa ligera sin necesidad de una cocción larga. El tomate aporta jugosidad y el ajo perfuma el conjunto. Prepara las verduras antes de empezar para poder cocinar la salsa mientras los espaguetis hierven.',
+    technique: 'La sartén debe estar caliente y los champiñones repartidos en una capa: si se amontonan, soltarán agua y tardarán más en dorarse. Añade los tomates después y termina la pasta en la sartén con un poco de agua de cocción para unir sus jugos.',
+    variations: 'Puedes usar otra pasta larga o sustituir parte de los champiñones por setas de temporada comestibles. Si prefieres una salsa más suave, cocina los tomates unos minutos adicionales. Un poco de queso rallado es opcional; para una versión vegetariana, comprueba que no contenga cuajo animal.',
+    serving: 'Sirve inmediatamente con perejil fresco y pimienta recién molida.',
+  },
+  'pasta-con-brocoli-y-garbanzos': {
+    introduction: 'Esta pasta reúne brócoli y garbanzos en una preparación sencilla sin ingredientes de origen animal. Cocer el brócoli junto a la pasta ahorra una olla; añadirlo al final permite controlar su textura. Los garbanzos ya cocidos solo necesitan calentarse con el ajo.',
+    technique: 'Corta los ramilletes pequeños para que se cuezan de manera uniforme y comprueba que estén tiernos antes de escurrir. Aplasta una parte de los garbanzos en la sartén y mezcla con agua de cocción: así se forma una salsa ligera que envuelve la pasta.',
+    variations: 'Puedes utilizar alubias blancas cocidas en lugar de garbanzos o añadir una pizca de guindilla al aceite si te gusta el picante. Si eliges pasta integral, sigue el tiempo de su envase y calcula cuándo incorporar el brócoli para que no se pase.',
+    serving: 'Reparte en platos calientes y añade perejil fresco justo antes de servir.',
+  },
   'espaguetis-a-la-carbonara': {
     introduction: 'La carbonara romana se construye con muy pocos ingredientes, por eso importa cómo se tratan. El guanciale aporta grasa y sabor; el pecorino, un punto salino; y los huevos crean una salsa ligada, no una tortilla. No lleva nata: la textura llega del queso, el huevo y el agua con almidón.',
     technique: 'Retira la sartén del fuego antes de incorporar la mezcla de huevo. Si la superficie está demasiado caliente, el huevo cuajará en grumos; si está templada, el queso se funde y cubre los espaguetis. Añade el agua de cocción de cucharada en cucharada y remueve con energía.',
